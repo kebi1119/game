@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="军械库 & 守城战：老虎机抽取子弹，机器人发射子弹击退太空怪兽。">
+<title>军械库 &amp; 守城战 · 机器人防线</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <main class="armory" id="armory" aria-label="子弹抽取面板">
+
+    <header class="head">
+      <h1 class="title">🔫 军械库</h1>
+      <p class="notice">老虎机抽取子弹 · 装备后机器人自动射击</p>
+    </header>
+
+    <section class="equipped" aria-label="当前装备">
+      <span class="equipped-label">当前弹种</span>
+      <div class="equipped-card" id="equipped-card">
+        <span class="equipped-glow" aria-hidden="true"></span>
+        <span class="equipped-icon" id="equipped-icon"></span>
+        <div class="equipped-meta">
+          <span class="equipped-name" id="equipped-name">铜芯弹</span>
+          <span class="equipped-rank" id="equipped-rank">第 6 级 · 基础</span>
+        </div>
+        <span class="equipped-dmg" id="equipped-dmg">伤害 1</span>
+      </div>
+    </section>
+
+    <section class="draw" aria-label="老虎机抽奖">
+      <div class="reel-window" aria-label="老虎机弹种滚轮">
+        <span class="reel-center-line" aria-hidden="true"></span>
+        <div class="reel-strip" id="reel-strip"></div>
+      </div>
+      <button type="button" class="btn-draw" id="draw-btn">抽奖</button>
+      <div class="cooldown" aria-hidden="true">
+        <span class="cooldown-fill" id="cooldown-fill"></span>
+      </div>
+      <p class="message" id="message" role="status" aria-live="polite">点击「抽奖」随机获得一种子弹</p>
+    </section>
+
+    <section class="armory-ladder" aria-label="子弹等级（由高到低）">
+      <span class="ladder-label">子弹图鉴 · 由高到低</span>
+      <div class="ladder-row" id="ladder-row"></div>
+    </section>
+
+  </main>
+
+  <div class="split-line" aria-hidden="true">
+    <span class="split-core"></span>
+  </div>
+
+  <section class="battle" id="battle" aria-label="守城战">
+
+    <header class="battle-head">
+      <h2 class="battle-title">🛰️ 守城战</h2>
+    </header>
+
+    <section class="defense-stats" aria-label="战场状态">
+      <div class="def-stat">
+        <span class="def-label">机器人血量</span>
+        <output class="def-value" id="base-hp">100</output>
+      </div>
+      <div class="def-stat">
+        <span class="def-label">淘汰数</span>
+        <output class="def-value" id="kill-count">0</output>
+      </div>
+      <div class="def-stat">
+        <span class="def-label">进攻波次</span>
+        <output class="def-value" id="wave-count">0</output>
+      </div>
+    </section>
+
+    <section class="difficulty" id="difficulty" aria-label="怪兽强度选择">
+      <button type="button" class="dif-btn" data-level="0" aria-pressed="false">普通</button>
+      <button type="button" class="dif-btn is-active" data-level="1" aria-pressed="true">精英</button>
+      <button type="button" class="dif-btn" data-level="2" aria-pressed="false">噩梦</button>
+    </section>
+
+    <div class="battlefield" id="battlefield">
+      <div class="space-stars" id="space-stars" aria-hidden="true"></div>
+      <div class="space-nebula" aria-hidden="true"></div>
+
+      <div class="robot-zone" id="wall" aria-label="机器人防区">
+        <span class="zone-label zone-label-side">机器人防区</span>
+        <div class="robot-row" id="soldier-row"></div>
+        <div class="robot-hp">
+          <span class="wall-hpbar" id="base-hpbar"></span>
+        </div>
+      </div>
+
+      <div class="field-divider" aria-hidden="true">
+        <span class="divider-glow"></span>
+      </div>
+
+      <div id="zombie-layer" class="zombie-layer"></div>
+      <div id="shot-layer" class="shot-layer" aria-hidden="true"></div>
+
+      <div class="portal" aria-hidden="true">
+        <span class="portal-halo"></span>
+        <span class="portal-rim"></span>
+        <span class="portal-well"></span>
+        <span class="portal-swirl portal-swirl-a"></span>
+        <span class="portal-swirl portal-swirl-b"></span>
+        <span class="portal-flare"></span>
+        <span class="portal-rune">✦</span>
+      </div>
+      <span class="zone-label zone-label-right" aria-hidden="true">怪兽涌出区</span>
+
+      <p class="battle-message" id="battle-message" role="status" aria-live="polite">抽取子弹，机器人开火迎击</p>
+    </div>
+
+    <section class="defense-controls">
+      <button type="button" class="def-btn" id="def-pause">暂停</button>
+      <button type="button" class="def-btn" id="def-reset">重置战场</button>
+    </section>
+
+  </section>
+
+</div>
+<script src="js/game.js"></script>
+</body>
+</html>
